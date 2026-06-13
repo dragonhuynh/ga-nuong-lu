@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gà Nướng Lu — Đặt Gà Online | Giao Nóng Tận Nơi</title>
+  <meta name="description" content="Gà nướng lu than củi truyền thống — da giòn, thịt mềm ngọt. Đặt gà online, combo siêu hời, giao nóng tận nơi. Hotline 0704 895 349." />
+
+  <!-- ============ Tailwind CSS qua CDN (không cần cài đặt) ============ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Bảng màu theo phong cách KFC: đỏ - đen - trắng, điểm nhấn vàng
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kfcred:   '#e4002b', // đỏ KFC
+            kfcdark:  '#1a1a1a', // đen
+            kfcgold:  '#ffc72c', // vàng nhấn
+            kfcgray:  '#f4f4f4', // xám nền nhạt
+          },
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Font chữ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .text-shadow { text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+    /* ẩn thanh cuộn ngang của dải danh mục trên mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="font-sans text-kfcdark bg-white antialiased">
+
+  <!-- =================================================================== -->
+  <!-- 0. DẢI KHUYẾN MÃI TRÊN CÙNG                                         -->
+  <!-- =================================================================== -->
+  <div class="bg-kfcdark text-white text-xs sm:text-sm text-center py-2 px-4 font-medium">
+    🚚 Giao hàng tận nơi siêu tốc &nbsp;•&nbsp; Hotline đặt gà:
+    <!-- THAY ĐỔI Ở ĐÂY: số hotline -->
+    <a href="tel:0704895349" class="font-bold text-kfcgold underline underline-offset-2">0704 895 349</a>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 1. HEADER (dính trên cùng khi cuộn)                                 -->
+  <!-- =================================================================== -->
+  <header class="sticky top-0 z-50 bg-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <!-- LOGO trong khối đỏ kiểu KFC — THAY ĐỔI Ở ĐÂY: thay bằng <img src="logo.png"> nếu có -->
+      <a href="#hero" class="flex items-center gap-2">
+        <span class="bg-kfcred text-white font-black text-lg leading-none px-3 py-2 rounded">GÀ NƯỚNG LU</span>
+      </a>
+
+      <!-- Menu desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-bold uppercase tracking-wide">
+        <a href="#menu" class="hover:text-kfcred">Thực đơn</a>
+        <a href="#khuyenmai" class="hover:text-kfcred">Khuyến mãi</a>
+        <a href="#quytrinh" class="hover:text-kfcred">Quy trình</a>
+        <a href="#diachi" class="hover:text-kfcred">Cửa hàng</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- HOTLINE — THAY ĐỔI Ở ĐÂY -->
+        <a href="tel:0704895349" class="hidden sm:inline text-sm font-bold text-kfcred">📞 0704 895 349</a>
+        <span class="hidden lg:inline text-xs font-semibold text-kfcdark/60">Tiếng Việt</span>
+        <!-- Giỏ hàng kiểu KFC (số đếm minh hoạ) -->
+        <a href="#dathang" class="relative text-kfcred text-xl" aria-label="Giỏ hàng">
+          🛒<span class="absolute -top-1 -right-2 bg-kfcred text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </a>
+        <a href="#dathang" class="bg-kfcred hover:bg-kfcred/90 text-white text-sm font-bold uppercase px-4 py-2 rounded shadow">Đặt hàng</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- 2. HERO (banner kiểu KFC)                                           -->
+  <!-- =================================================================== -->
+  <section id="hero" class="relative bg-kfcred overflow-hidden">
+    <!-- Nền caro đỏ-trắng kiểu KFC -->
+    <div class="absolute inset-0 opacity-[0.12]"
+         style="background-image: linear-gradient(45deg,#fff 25%,transparent 25%),linear-gradient(-45deg,#fff 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#fff 75%),linear-gradient(-45deg,transparent 75%,#fff 75%); background-size:40px 40px; background-position:0 0,0 20px,20px -20px,-20px 0;"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 py-10 sm:py-14 grid md:grid-cols-2 gap-6 items-center">
+      <!-- Cột trái: nội dung khuyến mãi -->
+      <div class="text-white">
+        <span class="inline-block bg-white text-kfcred text-sm font-black uppercase px-3 py-1 -rotate-3 shadow mb-3">Combo Cùng Tiệc</span>
+        <!-- GIÁ KHỔNG LỒ — THAY ĐỔI Ở ĐÂY: đổi con số khuyến mãi -->
+        <div class="flex items-start font-black leading-none text-shadow">
+          <span class="text-7xl sm:text-8xl">259</span>
+          <div class="ml-2 mt-2">
+            <div class="text-3xl sm:text-4xl">.000</div>
+            <div class="text-xl sm:text-2xl text-kfcgold">VNĐ</div>
+          </div>
+        </div>
+        <!-- Badge ưu đãi kiểu KFC -->
+        <div class="mt-5 flex flex-wrap gap-3">
+          <span class="bg-kfcdark text-white text-sm font-bold px-3 py-2 rounded">🥤 Tặng 3 nước</span>
+          <span class="bg-kfcdark text-white text-sm font-bold px-3 py-2 rounded">🛵 Miễn phí giao hàng</span>
+        </div>
+        <p class="mt-4 text-white/90 font-semibold">1 con gà nướng lu + xôi + rau — đủ cho cả nhà cùng tiệc!</p>
+        <div class="mt-6 flex flex-wrap gap-4">
+          <a href="#menu" class="bg-white text-kfcred font-black uppercase px-7 py-3.5 rounded shadow-lg text-lg hover:bg-kfcgold hover:text-kfcdark transition">Đặt Ngay</a>
+          <!-- THAY ĐỔI Ở ĐÂY: hotline -->
+          <a href="tel:0704895349" class="border-2 border-white text-white font-black uppercase px-7 py-3.5 rounded text-lg hover:bg-white hover:text-kfcred transition">📞 0704 895 349</a>
+        </div>
+      </div>
+      <!-- Cột phải: ảnh gà — THAY ĐỔI Ở ĐÂY: thay bằng ảnh gà nướng lu thật -->
+      <div class="relative">
+        <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=900&q=80"
+             alt="Gà nướng lu da giòn vàng ươm" class="w-full rounded-2xl shadow-2xl object-cover aspect-[4/3]" />
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 3. DANH MỤC MÓN (ô vuông nền đỏ sẫm kiểu KFC: BROWSE CATEGORIES)    -->
+  <!-- =================================================================== -->
+  <section class="py-12 bg-white border-b">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl font-black uppercase mb-6 border-b-2 border-kfcred/20 pb-3">Danh Mục Món</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+        <!-- THAY ĐỔI Ở ĐÂY: ảnh và tên danh mục. Mỗi ô = ảnh nền đỏ sẫm + nhãn + dấu › -->
+
+        <!-- Ô 1: Khuyến mãi (có chữ overlay) -->
+        <a href="#khuyenmai" class="group rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+          <div class="relative aspect-square bg-[#7a0f17]">
+            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdf6cd?auto=format&fit=crop&w=500&q=80" alt="Khuyến mãi" class="w-full h-full object-cover opacity-40 group-hover:opacity-55 transition" />
+            <span class="absolute inset-0 flex items-center justify-center text-white text-2xl font-black uppercase -rotate-6 text-shadow">Khuyến mãi</span>
+          </div>
+          <p class="bg-white px-4 py-3 font-bold flex items-center justify-between">Ưu đãi hot <span class="text-kfcred">›</span></p>
+        </a>
+
+        <!-- Ô 2: Món mới (có chữ overlay) -->
+        <a href="#menu" class="group rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+          <div class="relative aspect-square bg-[#7a0f17]">
+            <img src="https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=500&q=80" alt="Món mới" class="w-full h-full object-cover opacity-40 group-hover:opacity-55 transition" />
+            <span class="absolute inset-0 flex items-center justify-center text-white text-2xl font-black uppercase -rotate-6 text-shadow">Món mới</span>
+          </div>
+          <p class="bg-white px-4 py-3 font-bold flex items-center justify-between">Mới ra lò <span class="text-kfcred">›</span></p>
+        </a>
+
+        <!-- Ô 3 -->
+        <a href="#menu" class="group rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+          <div class="aspect-square bg-[#7a0f17]">
+            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=500&q=80" alt="Nửa con" class="w-full h-full object-cover group-hover:scale-105 transition" />
+          </div>
+          <p class="bg-white px-4 py-3 font-bold flex items-center justify-between">Combo 1 người <span class="text-kfcred">›</span></p>
+        </a>
+
+        <!-- Ô 4 -->
+        <a href="#menu" class="group rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+          <div class="aspect-square bg-[#7a0f17]">
+            <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=500&q=80" alt="Combo nhóm" class="w-full h-full object-cover group-hover:scale-105 transition" />
+          </div>
+          <p class="bg-white px-4 py-3 font-bold flex items-center justify-between">Combo nhóm <span class="text-kfcred">›</span></p>
+        </a>
+
+        <!-- Ô 5 -->
+        <a href="#menu" class="group rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+          <div class="aspect-square bg-[#7a0f17]">
+            <img src="https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=500&q=80" alt="Gà nguyên con" class="w-full h-full object-cover group-hover:scale-105 transition" />
+          </div>
+          <p class="bg-white px-4 py-3 font-bold flex items-center justify-between">Gà nguyên con <span class="text-kfcred">›</span></p>
+        </a>
+
+        <!-- Ô 6 -->
+        <a href="#menu" class="group rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+          <div class="aspect-square bg-[#7a0f17]">
+            <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=500&q=80" alt="Cơm - Xôi" class="w-full h-full object-cover group-hover:scale-105 transition" />
+          </div>
+          <p class="bg-white px-4 py-3 font-bold flex items-center justify-between">Cơm - Xôi <span class="text-kfcred">›</span></p>
+        </a>
+
+        <!-- Ô 7 -->
+        <a href="#menu" class="group rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+          <div class="aspect-square bg-[#7a0f17]">
+            <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=500&q=80" alt="Món thêm" class="w-full h-full object-cover group-hover:scale-105 transition" />
+          </div>
+          <p class="bg-white px-4 py-3 font-bold flex items-center justify-between">Món thêm <span class="text-kfcred">›</span></p>
+        </a>
+
+        <!-- Ô 8 -->
+        <a href="#menu" class="group rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+          <div class="aspect-square bg-[#7a0f17]">
+            <img src="https://images.unsplash.com/photo-1437418747212-8d9709afab22?auto=format&fit=crop&w=500&q=80" alt="Thức uống" class="w-full h-full object-cover group-hover:scale-105 transition" />
+          </div>
+          <p class="bg-white px-4 py-3 font-bold flex items-center justify-between">Thức uống <span class="text-kfcred">›</span></p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 4. THỰC ĐƠN & GIÁ (thẻ combo kiểu KFC)                              -->
+  <!-- =================================================================== -->
+  <section id="menu" class="py-14 bg-kfcgray">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl font-black uppercase mb-2 text-center">Thực Đơn</h2>
+      <p class="text-center text-kfcdark/60 mb-10">Chọn món yêu thích — bấm <b>ĐẶT NGAY</b> để gọi món</p>
+
+      <!-- THAY ĐỔI Ở ĐÂY: tên món, mô tả, GIÁ và ảnh từng combo -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Combo 1 -->
+        <div class="rounded-xl overflow-hidden bg-white shadow hover:shadow-xl transition flex flex-col">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=800&q=80" alt="Gà nướng lu nguyên con" class="h-52 w-full object-cover" />
+            <span class="absolute top-3 left-3 bg-kfcred text-white text-xs font-black px-2 py-1 rounded">BÁN CHẠY</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-black text-lg uppercase">Gà Nướng Lu Nguyên Con</h3>
+            <p class="text-sm text-kfcdark/60 mt-1 flex-1">Gà ta nguyên con cho 3–4 người. Kèm muối tiêu chanh & rau răm.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-kfcred font-black text-xl">220.000đ</span>
+              <a href="#dathang" class="bg-kfcred hover:bg-kfcred/90 text-white text-sm font-bold uppercase px-4 py-2 rounded">Đặt ngay</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combo 2 -->
+        <div class="rounded-xl overflow-hidden bg-white shadow hover:shadow-xl transition flex flex-col">
+          <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80" alt="Nửa con gà nướng lu" class="h-52 w-full object-cover" />
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-black text-lg uppercase">Nửa Con Gà Nướng Lu</h3>
+            <p class="text-sm text-kfcdark/60 mt-1 flex-1">Khẩu phần cho 1–2 người. Vừa miệng, đủ no.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-kfcred font-black text-xl">90.000đ</span>
+              <a href="#dathang" class="bg-kfcred hover:bg-kfcred/90 text-white text-sm font-bold uppercase px-4 py-2 rounded">Đặt ngay</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combo 3 -->
+        <div class="rounded-xl overflow-hidden bg-white shadow hover:shadow-xl transition flex flex-col">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=800&q=80" alt="Combo cơm gà nướng" class="h-52 w-full object-cover" />
+            <span class="absolute top-3 left-3 bg-kfcgold text-kfcdark text-xs font-black px-2 py-1 rounded">TIẾT KIỆM</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-black text-lg uppercase">Combo Cơm Gà</h3>
+            <p class="text-sm text-kfcdark/60 mt-1 flex-1">¼ con gà + cơm + canh + rau. Suất ăn trưa đầy đủ cho 1 người.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-kfcred font-black text-xl">65.000đ</span>
+              <a href="#dathang" class="bg-kfcred hover:bg-kfcred/90 text-white text-sm font-bold uppercase px-4 py-2 rounded">Đặt ngay</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combo 4 -->
+        <div class="rounded-xl overflow-hidden bg-white shadow hover:shadow-xl transition flex flex-col">
+          <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdf6cd?auto=format&fit=crop&w=800&q=80" alt="Combo gia đình" class="h-52 w-full object-cover" />
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-black text-lg uppercase">Combo Gia Đình</h3>
+            <p class="text-sm text-kfcdark/60 mt-1 flex-1">2 con gà + xôi + rau + nước chấm. Cho bữa tiệc 5–6 người.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-kfcred font-black text-xl">420.000đ</span>
+              <a href="#dathang" class="bg-kfcred hover:bg-kfcred/90 text-white text-sm font-bold uppercase px-4 py-2 rounded">Đặt ngay</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combo 5 -->
+        <div class="rounded-xl overflow-hidden bg-white shadow hover:shadow-xl transition flex flex-col">
+          <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80" alt="Xôi nếp nương" class="h-52 w-full object-cover" />
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-black text-lg uppercase">Xôi Nếp Nương</h3>
+            <p class="text-sm text-kfcdark/60 mt-1 flex-1">Xôi dẻo thơm ăn kèm gà nướng — món không thể thiếu.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-kfcred font-black text-xl">20.000đ</span>
+              <a href="#dathang" class="bg-kfcred hover:bg-kfcred/90 text-white text-sm font-bold uppercase px-4 py-2 rounded">Đặt ngay</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combo 6 -->
+        <div class="rounded-xl overflow-hidden bg-white shadow hover:shadow-xl transition flex flex-col">
+          <img src="https://images.unsplash.com/photo-1437418747212-8d9709afab22?auto=format&fit=crop&w=800&q=80" alt="Nước giải khát" class="h-52 w-full object-cover" />
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-black text-lg uppercase">Nước Mát Giải Nhiệt</h3>
+            <p class="text-sm text-kfcdark/60 mt-1 flex-1">Trà tắc / sâm bí đao / nước ngọt — uống kèm cho đã miệng.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-kfcred font-black text-xl">15.000đ</span>
+              <a href="#dathang" class="bg-kfcred hover:bg-kfcred/90 text-white text-sm font-bold uppercase px-4 py-2 rounded">Đặt ngay</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 5. KHUYẾN MÃI (dải banner kiểu KFC)                                 -->
+  <!-- =================================================================== -->
+  <section id="khuyenmai" class="py-12 bg-kfcred text-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl font-black uppercase mb-8 text-center">Ưu Đãi Hôm Nay</h2>
+      <div class="grid sm:grid-cols-3 gap-6 text-center">
+        <div class="bg-white/10 rounded-xl p-6">
+          <div class="text-4xl mb-2">🎁</div>
+          <p class="font-black text-lg">Mua 2 Con — Tặng 1 Nước</p>
+          <p class="text-sm text-white/80 mt-1">Áp dụng cho gà nguyên con</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-6">
+          <div class="text-4xl mb-2">🛵</div>
+          <p class="font-black text-lg">Freeship Đơn Từ 200.000đ</p>
+          <p class="text-sm text-white/80 mt-1">Trong bán kính 5km</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-6">
+          <div class="text-4xl mb-2">⏰</div>
+          <p class="font-black text-lg">Giảm 10% Khung 14h–16h</p>
+          <p class="text-sm text-white/80 mt-1">Cho mọi đơn hàng</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 6. QUY TRÌNH NƯỚNG LU                                               -->
+  <!-- =================================================================== -->
+  <section id="quytrinh" class="py-16 bg-kfcdark text-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-center text-3xl font-black uppercase mb-3 text-kfcgold">Bí Quyết Nướng Lu Chuẩn Vị</h2>
+      <p class="text-center text-white/70 mb-12 max-w-2xl mx-auto">Mỗi con gà là cả một quá trình tỉ mỉ — đó là lý do gà của chúng tôi ngon khác biệt.</p>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto rounded-full bg-kfcred flex items-center justify-center text-2xl font-black mb-4">1</div>
+          <h3 class="font-black text-xl mb-2 uppercase">Ướp Gia Vị Bí Truyền</h3>
+          <p class="text-white/70 text-sm">Gà tươi ướp sả, mật ong, ngũ vị và gia vị riêng trong nhiều giờ cho thấm đều.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto rounded-full bg-kfcred flex items-center justify-center text-2xl font-black mb-4">2</div>
+          <h3 class="font-black text-xl mb-2 uppercase">Treo Trong Lu Đất</h3>
+          <p class="text-white/70 text-sm">Gà treo trong lu đất nung kín, hơi nóng bao quanh đều giúp chín tới từng thớ thịt.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto rounded-full bg-kfcred flex items-center justify-center text-2xl font-black mb-4">3</div>
+          <h3 class="font-black text-xl mb-2 uppercase">Nướng Than Củi</h3>
+          <p class="text-white/70 text-sm">Lửa than liu riu đượm hương khói, da gà vàng giòn rụm mà thịt vẫn mềm mọng.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 7. ĐÁNH GIÁ KHÁCH HÀNG                                              -->
+  <!-- =================================================================== -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-center text-3xl font-black uppercase mb-12">Khách Hàng Nói Gì?</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- THAY ĐỔI Ở ĐÂY: tên & nội dung đánh giá thật -->
+        <div class="bg-kfcgray rounded-xl p-6">
+          <div class="text-kfcgold text-lg mb-2">★★★★★</div>
+          <p class="text-kfcdark/80 text-sm">"Da giòn rụm, thịt ngọt thơm mùi than. Cả nhà mình ăn xong khen nức nở, sẽ đặt lại!"</p>
+          <p class="mt-4 font-bold text-sm">— Chị Lan, Q.3</p>
+        </div>
+        <div class="bg-kfcgray rounded-xl p-6">
+          <div class="text-kfcgold text-lg mb-2">★★★★★</div>
+          <p class="text-kfcdark/80 text-sm">"Giao nhanh, gà còn nóng giòn. Combo cơm gà ăn trưa quá hợp lý, giá lại mềm."</p>
+          <p class="mt-4 font-bold text-sm">— Anh Hùng, Q.Bình Thạnh</p>
+        </div>
+        <div class="bg-kfcgray rounded-xl p-6">
+          <div class="text-kfcgold text-lg mb-2">★★★★★</div>
+          <p class="text-kfcdark/80 text-sm">"Đặt tiệc gia đình combo 2 con, ai cũng tấm tắc. Gia vị đậm đà, khác hẳn chỗ khác."</p>
+          <p class="mt-4 font-bold text-sm">— Chị Mai, Q.7</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 8. KHỐI ĐẶT HÀNG (CTA CHÍNH)                                        -->
+  <!-- =================================================================== -->
+  <section id="dathang" class="py-16 bg-kfcgray">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-black uppercase mb-3">Đặt Gà Nướng Lu Ngay 🔥</h2>
+      <p class="text-kfcdark/70 mb-6">Gọi hotline hoặc đặt qua ứng dụng giao hàng — gà nóng giao tận cửa!</p>
+
+      <!-- HOTLINE LỚN — THAY ĐỔI Ở ĐÂY -->
+      <a href="tel:0704895349" class="inline-block bg-kfcred text-white text-2xl sm:text-3xl font-black px-8 py-4 rounded-xl shadow-lg mb-8">
+        📞 0704 895 349
+      </a>
+
+      <!-- LINK GIAO HÀNG — THAY ĐỔI Ở ĐÂY: dán link cửa hàng của bạn trên từng app -->
+      <div class="grid sm:grid-cols-2 gap-4 max-w-lg mx-auto">
+        <a href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#00b14f] hover:opacity-90 text-white font-bold py-3 rounded-lg">🛵 GrabFood</a>
+        <a href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#ee4d2d] hover:opacity-90 text-white font-bold py-3 rounded-lg">🛒 ShopeeFood</a>
+        <a href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#0084ff] hover:opacity-90 text-white font-bold py-3 rounded-lg">💬 Messenger</a>
+        <a href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#0068ff] hover:opacity-90 text-white font-bold py-3 rounded-lg">📱 Zalo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 9. ĐỊA CHỈ & GIỜ MỞ CỬA                                             -->
+  <!-- =================================================================== -->
+  <section id="diachi" class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="text-3xl font-black uppercase mb-6">Tìm Cửa Hàng</h2>
+        <!-- THAY ĐỔI Ở ĐÂY: địa chỉ, giờ, sđt -->
+        <ul class="space-y-4 text-kfcdark/80">
+          <li class="flex gap-3"><span class="text-xl">📍</span><span><b>Địa chỉ:</b> 123 Đường ABC, Phường XYZ, Quận 1, TP.HCM</span></li>
+          <li class="flex gap-3"><span class="text-xl">🕒</span><span><b>Giờ mở cửa:</b> 09:00 – 22:00 (tất cả các ngày)</span></li>
+          <li class="flex gap-3"><span class="text-xl">📞</span><span><b>Hotline:</b> <a href="tel:0704895349" class="text-kfcred font-bold">0704 895 349</a></span></li>
+        </ul>
+        <a href="#dathang" class="inline-block mt-6 bg-kfcred hover:bg-kfcred/90 text-white font-bold uppercase px-6 py-3 rounded">Đặt món ngay</a>
+      </div>
+      <!-- BẢN ĐỒ — THAY ĐỔI Ở ĐÂY: Google Maps → Share → Embed a map → dán link vào src -->
+      <div class="rounded-xl overflow-hidden shadow-md">
+        <iframe
+          src="https://www.google.com/maps?q=Ho+Chi+Minh+City&output=embed"
+          width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title="Bản đồ quán"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 10. FOOTER (kiểu KFC: đen)                                          -->
+  <!-- =================================================================== -->
+  <footer class="bg-kfcdark text-white/80 py-12">
+    <div class="max-w-6xl mx-auto px-4 grid sm:grid-cols-3 gap-8">
+      <div>
+        <span class="bg-kfcred text-white font-black text-lg px-3 py-2 rounded inline-block mb-4">GÀ NƯỚNG LU</span>
+        <p class="text-sm">Da giòn vàng ươm — thịt mềm ngọt — giao nóng tận nơi.</p>
+      </div>
+      <div>
+        <h4 class="font-black uppercase text-white mb-3">Liên kết</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#menu" class="hover:text-kfcgold">Thực đơn</a></li>
+          <li><a href="#khuyenmai" class="hover:text-kfcgold">Khuyến mãi</a></li>
+          <li><a href="#diachi" class="hover:text-kfcgold">Cửa hàng</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-black uppercase text-white mb-3">Theo dõi chúng tôi</h4>
+        <!-- THAY ĐỔI Ở ĐÂY: link mạng xã hội -->
+        <div class="flex gap-4 text-2xl mb-4">
+          <a href="#" aria-label="Facebook" class="hover:text-kfcgold">📘</a>
+          <a href="#" aria-label="Instagram" class="hover:text-kfcgold">📷</a>
+          <a href="#" aria-label="TikTok" class="hover:text-kfcgold">🎵</a>
+          <a href="#" aria-label="Zalo" class="hover:text-kfcgold">📱</a>
+        </div>
+        <p class="text-sm">Hotline: <a href="tel:0704895349" class="text-kfcgold font-bold">0704 895 349</a></p>
+      </div>
+    </div>
+    <p class="text-center text-xs text-white/50 mt-8">© 2026 Gà Nướng Lu. Mọi quyền được bảo lưu.</p>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- NÚT NỔI ZALO + MESSENGER (cố định bên phải, kiểu KFC)               -->
+  <!-- =================================================================== -->
+  <!-- THAY ĐỔI Ở ĐÂY: thay link Zalo / Messenger thật của bạn -->
+  <div class="fixed right-3 bottom-24 md:bottom-6 z-50 flex flex-col gap-3">
+    <a href="#" target="_blank" rel="noopener" aria-label="Chat Zalo"
+       class="w-12 h-12 rounded-full bg-[#0068ff] text-white flex items-center justify-center shadow-lg hover:scale-110 transition text-xs font-black">Zalo</a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Chat Messenger"
+       class="w-12 h-12 rounded-full bg-[#0084ff] text-white flex items-center justify-center shadow-lg hover:scale-110 transition text-xl">💬</a>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 11. THANH CTA CỐ ĐỊNH DƯỚI ĐÁY (chỉ hiện trên điện thoại)           -->
+  <!-- =================================================================== -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 grid grid-cols-2 shadow-[0_-4px_12px_rgba(0,0,0,.15)]">
+    <!-- THAY ĐỔI Ở ĐÂY: số hotline -->
+    <a href="tel:0704895349" class="bg-kfcdark text-white font-bold py-4 text-center">📞 Gọi ngay</a>
+    <a href="#dathang" class="bg-kfcred text-white font-bold py-4 text-center">🛵 Đặt món</a>
+  </div>
+  <div class="h-16 md:hidden"></div>
+
+</body>
+</html>
